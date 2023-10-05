@@ -107,7 +107,33 @@
 
 <pre>
   /*
-WroteHeaderField는 Transport가 각 요청 헤더를 작성한 후에 호출됩니다. 이 호출 시점에서 값들은 버퍼에 저장되어 있을 수 있고 아직 네트워크로 전송되지 않았을 수 있습니다.
+ WroteHeaderField는 Transport가 각 요청 헤더를 작성한 후에 호출됩니다. 
+ 이 호출 시점에서 값들은 버퍼에 저장되어 있을 수 있고 아직 네트워크로 전송되지 않았을 수 있습니다.
   */
  WroteHeaderField func(key string, value []string)
+</pre>
+
+<pre>
+ /*
+ WroteHeaders는 Transport가 모든 요청 헤더를 작성한 후에 호출됩니다.
+ */
+ WroteHeaders func()
+</pre>
+
+<pre>
+ /*
+ Wait100Continue은 Request가 "Expect: 100-continue"을 지정하고 
+ Transport가 요청 헤더를 작성했지만 요청 본문을 작성하기 전에 서버로부터 "100 Continue"를 기다리고 있는 경우 호출됩니다.
+ */
+ Wait100Continue func()
+</pre>
+
+<pre>
+ /* 
+ WroteRequest은 요청과 본문을 작성한 결과와 함께 호출됩니다. 
+ 요청이 다시 시도되는 경우 여러 번 호출될 수 있습니다.
+
+ */
+
+ WroteRequest func(WroteRequestInfo)
 </pre>
