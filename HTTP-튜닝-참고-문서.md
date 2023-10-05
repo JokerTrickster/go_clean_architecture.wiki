@@ -89,3 +89,18 @@
 
  ConnectDone func(network, addr string, err error)
 </pre>
+
+<pre>
+ /*
+  TLSHandshakeStart은 TLS 핸드셰이크가 시작될 때 호출됩니다. 
+  HTTP 프록시를 통해 HTTPS 사이트에 연결할 때, 핸드셰이크는 프록시가 CONNECT 요청을 처리한 후에 발생합니다.
+ */
+ TLSHandshakeStart func()
+</pre>
+
+<pre>
+ /*
+  TLSHandshakeDone은 TLS 핸드셰이크 후에 호출되며, 성공적인 핸드셰이크의 연결 상태 또는 핸드셰이크 실패 시에는 non-nil 에러와 함께 호출됩니다.
+ */
+ TLSHandshakeDone func(tls.ConnectionState, error)
+</pre>
