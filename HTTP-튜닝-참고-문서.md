@@ -104,3 +104,10 @@
  */
  TLSHandshakeDone func(tls.ConnectionState, error)
 </pre>
+
+<pre>
+  /*
+WroteHeaderField는 Transport가 각 요청 헤더를 작성한 후에 호출됩니다. 이 호출 시점에서 값들은 버퍼에 저장되어 있을 수 있고 아직 네트워크로 전송되지 않았을 수 있습니다.
+  */
+ WroteHeaderField func(key string, value []string)
+</pre>
